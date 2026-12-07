@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="180" viewBox="0 0 854 180" role="img" aria-labelledby="title">
+  <!-- Wave geometry generated with Capsule Render (MIT): https://github.com/kyechan99/capsule-render -->
+  <title id="title">Nugraha Pratama · JavaScript, APIs, and automation</title>
+  <defs>
+    <linearGradient id="wave-color">
+      <stop stop-color="#d38312" />
+      <stop offset="100%" stop-color="#a83279" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#wave-color)">
+    <path opacity=".4" d="M0 0V115Q213.5 160 427 130T854 140V0Z" />
+    <path opacity=".4" d="M0 0V100Q213.5 140 427 110T854 135V0Z" />
+  </g>
+  <g fill="#fff" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif">
+    <text x="427" y="57.6" font-size="42" font-weight="700">Nugraha Pratama</text>
+    <text x="427" y="99" font-size="16" font-weight="500">JavaScript | APIs | Automation</text>
+  </g>
+</svg>

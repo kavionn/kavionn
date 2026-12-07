@@ -1,0 +1,21 @@
+{
+  "name": "kavionn-github-profile",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@stats-organization/github-readme-stats-core": "2.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "nock": "^14.0.17",
+    "tsx": "^4",
+    "typescript": "^5.9"
+  }
+}
