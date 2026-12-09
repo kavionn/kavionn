@@ -1,13 +1,12 @@
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-banner.svg"/>
-    <img width="854" height="180" fetchpriority="high" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:D38312,100:A83279&amp;height=180&amp;section=header&amp;text=Nugraha%20Pratama&amp;fontSize=42&amp;fontColor=fff&amp;animation=twinkling&amp;fontAlignY=32&amp;desc=JavaScript%20%7C%20APIs%20%7C%20Automation&amp;descAlignY=55&amp;descSize=16" alt="Nugraha Pratama · JavaScript, APIs, and automation"/>
+    <img fetchpriority="high" src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:D38312,100:A83279&amp;height=150&amp;section=header&amp;text=Nugraha%20Pratama&amp;fontSize=42&amp;fontColor=fff&amp;animation=twinkling&amp;fontAlignY=27&amp;desc=JavaScript%20%7C%20APIs%20%7C%20Automation&amp;descAlignY=51&amp;descSize=16" alt="Nugraha Pratama · JavaScript, APIs, and automation"/>
   </picture>
-</p>
-<p align="center">
+  <br/>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-tagline.svg"/>
-    <img width="600" height="50" src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=A78BFA&amp;center=true&amp;vCenter=true&amp;width=600&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks" alt="Welcome to My GitHub Profile! 🚀 · Small tools for everyday tasks"/>
+    <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=A78BFA&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks" alt="Welcome to My GitHub Profile! 🚀 · Small tools for everyday tasks"/>
   </picture>
 </p>
 
@@ -18,18 +17,9 @@ const pratama = {
   name: "Nugraha Pratama",
   alias: "Pratama",
   location: "East Java",
-  passion: [
-    "JavaScript",
-    "API integrations",
-    "Automation",
-  ],
-  funFact:
-    "My bugs behave " +
-    "perfectly in front " +
-    "of witnesses.",
-  goal:
-    "Build small tools " +
-    "people actually use.",
+  passion: ["JavaScript", "API integrations", "Automation"],
+  funFact: "My bugs behave perfectly in front of witnesses. 😂",
+  goal: "Build small tools people actually use. 🎯",
 };
 ```
 

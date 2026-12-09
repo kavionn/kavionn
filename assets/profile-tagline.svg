@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="50" viewBox="0 0 600 50" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="44" viewBox="0 0 500 44" role="img" aria-labelledby="title">
   <title id="title">Welcome to My GitHub Profile! 🚀 · Small tools for everyday tasks</title>
-  <g fill="#a78bfa" text-anchor="middle" dominant-baseline="middle" font-family="Fira Code, Consolas, monospace" font-size="18" font-weight="600">
-    <text x="300" y="14">Welcome to My GitHub Profile! 🚀</text>
-    <text x="300" y="36">Small tools for everyday tasks</text>
+  <g fill="#a78bfa" text-anchor="middle" dominant-baseline="middle" font-family="Fira Code, Consolas, monospace" font-size="16" font-weight="600">
+    <text x="250" y="12">Welcome to My GitHub Profile! 🚀</text>
+    <text x="250" y="32">Small tools for everyday tasks</text>
   </g>
 </svg>
