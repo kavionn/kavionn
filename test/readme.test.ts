@@ -68,6 +68,33 @@ test('the profile stacks the name banner tightly above the typing tagline withou
     assert.match(pictures[1][1], /media="\(prefers-color-scheme: light\)"[^>]*color=7C3AED/);
 });
 
+test('the profile displays a compact Komarev profile views badge directly below the typing tagline', () => {
+    const header = readme.split('## About Me', 1)[0];
+    const block = header.match(/<p align="center">([\s\S]*?)<\/p>/);
+    assert.ok(block, 'Header should include a centered paragraph');
+
+    const trailing = block[1].split('</picture>').at(-1);
+    assert.ok(trailing, 'Header should include content after the typing tagline picture');
+    assert.match(trailing, /^\s*<br\s*\/?>\s*<img\b[^>]*>\s*$/, 'Profile views badge should sit directly below the typing tagline separated by a single line break');
+
+    const badgeTag = trailing.match(/<img\b[^>]*>/);
+    assert.ok(badgeTag, 'Header should embed the profile views img');
+    assert.match(badgeTag[0], /\bheight="20"/, 'Flat Komarev badge should reserve its 20px height');
+    assert.doesNotMatch(badgeTag[0], /\bwidth="/, 'Dynamic view counter badge should omit fixed width so growing counts do not distort');
+    assert.match(badgeTag[0], /\balt="Profile views for kavionn"/, 'Profile views badge should provide a clear alt description');
+
+    const src = badgeTag[0].match(/\bsrc="(https:\/\/[^"\s]+)"/);
+    assert.ok(src, 'Profile views img should point to an HTTPS URL');
+
+    const badgeUrl = new URL(src[1].replaceAll('&amp;', '&'));
+    assert.equal(badgeUrl.hostname, 'komarev.com');
+    assert.equal(badgeUrl.pathname, '/ghpvc/');
+    assert.equal(badgeUrl.searchParams.get('username'), 'kavionn');
+    assert.equal(badgeUrl.searchParams.get('label'), 'Profile views');
+    assert.equal(badgeUrl.searchParams.get('color'), '7c3aed');
+    assert.equal(badgeUrl.searchParams.get('style'), 'flat');
+});
+
 test('the about block uses single-line strings without concatenation and allows emojis', () => {
     const aboutBlock = readme.match(/## About Me\s+```javascript\r?\n([\s\S]*?)```/);
     assert.ok(aboutBlock, 'README should include a JavaScript About Me block');

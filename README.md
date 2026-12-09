@@ -10,6 +10,8 @@
     <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=7C3AED&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks"/>
     <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=A78BFA&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks" alt="Welcome to My GitHub Profile! 🚀 · Small tools for everyday tasks"/>
   </picture>
+  <br/>
+  <img height="20" src="https://komarev.com/ghpvc/?username=kavionn&amp;label=Profile+views&amp;color=7c3aed&amp;style=flat" alt="Profile views for kavionn"/>
 </p>
 
 ## About Me
