@@ -4,12 +4,29 @@ import { test } from 'node:test';
 
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 
-test('the profile shows the self-hosted streak card in place of the contribution graph', () => {
-    const streakTag = readme.match(/<img\b[^>]*\bsrc="(https:\/\/kavionn-profile\.vercel\.app\/api\/streak)"[^>]*>/);
-    assert.ok(streakTag, 'README should embed the self-hosted /api/streak card');
-    assert.doesNotMatch(streakTag[0], /\bheight="/, 'Responsive streak SVG should omit fixed height attribute');
+test('the profile shows adaptive dark/light self-hosted cards in GitHub Stats', () => {
+    const statsSection = readme.split('## GitHub Stats')[1];
+    assert.ok(statsSection, 'README should include a GitHub Stats section');
     assert.doesNotMatch(readme, /streak-stats\.demolab\.com/);
     assert.doesNotMatch(readme, /\/api\/contributions\b/);
+
+    for (const endpoint of ['streak', 'stats', 'top-langs']) {
+        assert.match(
+            statsSection,
+            new RegExp(`<source\\b[^>]*media="\\(prefers-color-scheme: dark\\)"[^>]*srcset="https://kavionn-profile\\.vercel\\.app/api/${endpoint}\\?theme=dark"`),
+            `${endpoint} card should declare a dark mode source`,
+        );
+        assert.match(
+            statsSection,
+            new RegExp(`<source\\b[^>]*media="\\(prefers-color-scheme: light\\)"[^>]*srcset="https://kavionn-profile\\.vercel\\.app/api/${endpoint}\\?theme=light"`),
+            `${endpoint} card should declare a light mode source`,
+        );
+        const imgMatch = statsSection.match(
+            new RegExp(`<img\\b[^>]*src="https://kavionn-profile\\.vercel\\.app/api/${endpoint}"[^>]*>`),
+        );
+        assert.ok(imgMatch, `${endpoint} card should include a fallback img`);
+        assert.doesNotMatch(imgMatch[0], /\bheight="/, `${endpoint} img should omit fixed height attribute`);
+    }
 });
 
 test('the profile stacks the name banner tightly above the typing tagline without fixed mobile heights', () => {
@@ -47,6 +64,8 @@ test('the profile stacks the name banner tightly above the typing tagline withou
         'Small tools for everyday tasks',
     ]);
     assert.equal(typing.searchParams.get('repeat'), 'true');
+    assert.match(pictures[1][1], /media="\(prefers-color-scheme: dark\)"[^>]*color=A78BFA/);
+    assert.match(pictures[1][1], /media="\(prefers-color-scheme: light\)"[^>]*color=7C3AED/);
 });
 
 test('the about block uses single-line strings without concatenation and allows emojis', () => {

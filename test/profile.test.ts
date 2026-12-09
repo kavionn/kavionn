@@ -213,6 +213,80 @@ test('calculateStreakStats handles missing years, active today, broken streaks, 
   assert.equal(empty.longestStreak.length, 0);
 });
 
+test('streak, stats, and top-langs render a light palette when theme=light is requested', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-09T03:00:00Z') });
+
+  const streakYears = nock(github).post('/graphql').reply(200, {
+    data: { user: { createdAt: '2026-12-09T00:00:00Z', contributionsCollection: { contributionYears: [2026] } } },
+  });
+  const streakCalendars = nock(github).post('/graphql').reply(200, {
+    data: {
+      user: {
+        y2026: {
+          contributionCalendar: { weeks: [{ contributionDays: [{ date: '2026-12-09', contributionCount: 3 }] }] },
+        },
+      },
+    },
+  });
+  const streakSvg = await assertSvg(
+    await streak.fetch(new Request(`${origin}/api/streak?theme=light`)),
+    'Total Contributions',
+  );
+  assert.match(streakSvg, /fill="#ffffff"/);
+  assert.match(streakSvg, /stroke="#d0d7de"/);
+  assert.match(streakSvg, /stroke="#7c3aed"/);
+  streakYears.done();
+  streakCalendars.done();
+
+  const statsRemote = nock(github).post('/graphql').reply(200, {
+    data: {
+      user: {
+        name: 'Nugraha Pratama',
+        login: 'kavionn',
+        commits: { totalCommitContributions: 5 },
+        reviews: { totalPullRequestReviewContributions: 0 },
+        repositoriesContributedTo: { totalCount: 1 },
+        pullRequests: { totalCount: 1 },
+        openIssues: { totalCount: 0 },
+        closedIssues: { totalCount: 0 },
+        followers: { totalCount: 2 },
+        repositories: {
+          totalCount: 1,
+          nodes: [{ name: 'sample', stargazerCount: 3 }],
+          pageInfo: { hasNextPage: false, endCursor: null },
+        },
+      },
+    },
+  });
+  const statsSvg = await assertSvg(
+    await stats.fetch(new Request(`${origin}/api/stats?theme=light`)),
+    'GitHub Stats',
+  );
+  assert.match(statsSvg, /#ffffff/i);
+  assert.match(statsSvg, /#7c3aed/i);
+  statsRemote.done();
+
+  const langsRemote = nock(github).post('/graphql').reply(200, {
+    data: {
+      user: {
+        repositories: {
+          nodes: [{
+            name: 'sample',
+            languages: { edges: [{ size: 1_000, node: { name: 'TypeScript', color: '#3178c6' } }] },
+          }],
+        },
+      },
+    },
+  });
+  const langsSvg = await assertSvg(
+    await topLangs.fetch(new Request(`${origin}/api/top-langs?theme=light`)),
+    'TypeScript',
+  );
+  assert.match(langsSvg, /#ffffff/i);
+  assert.match(langsSvg, /#7c3aed/i);
+  langsRemote.done();
+});
+
 test('without a configured PAT, all four endpoints return an uncached 503', async () => {
   delete process.env.STATS_TOKEN;
   for (const endpoint of [stats, topLangs, contributions, streak]) {

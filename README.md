@@ -6,6 +6,8 @@
   <br/>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-tagline.svg"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=A78BFA&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=7C3AED&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks"/>
     <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=22&amp;pause=1000&amp;duration=2600&amp;repeat=true&amp;color=A78BFA&amp;center=true&amp;vCenter=true&amp;width=500&amp;height=34&amp;lines=Welcome+to+My+GitHub+Profile%21+%F0%9F%9A%80;Small+tools+for+everyday+tasks" alt="Welcome to My GitHub Profile! 🚀 · Small tools for everyday tasks"/>
   </picture>
 </p>
@@ -44,10 +46,28 @@ const pratama = {
 ## GitHub Stats
 
 <p align="center">
-  <a href="https://github.com/kavionn"><img src="https://kavionn-profile.vercel.app/api/streak" alt="Total contributions, current streak, and longest streak on GitHub"/></a>
+  <a href="https://github.com/kavionn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://kavionn-profile.vercel.app/api/streak?theme=dark"/>
+      <source media="(prefers-color-scheme: light)" srcset="https://kavionn-profile.vercel.app/api/streak?theme=light"/>
+      <img src="https://kavionn-profile.vercel.app/api/streak" alt="Total contributions, current streak, and longest streak on GitHub"/>
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kavionn"><img width="400" height="165" src="https://kavionn-profile.vercel.app/api/stats" alt="Kavionn's GitHub Stats"/></a>
-  <a href="https://github.com/kavionn"><img width="400" height="165" src="https://kavionn-profile.vercel.app/api/top-langs" alt="Most Used Languages"/></a>
+  <a href="https://github.com/kavionn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://kavionn-profile.vercel.app/api/stats?theme=dark"/>
+      <source media="(prefers-color-scheme: light)" srcset="https://kavionn-profile.vercel.app/api/stats?theme=light"/>
+      <img width="400" src="https://kavionn-profile.vercel.app/api/stats" alt="Kavionn's GitHub Stats"/>
+    </picture>
+  </a>
+  <a href="https://github.com/kavionn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://kavionn-profile.vercel.app/api/top-langs?theme=dark"/>
+      <source media="(prefers-color-scheme: light)" srcset="https://kavionn-profile.vercel.app/api/top-langs?theme=light"/>
+      <img width="400" src="https://kavionn-profile.vercel.app/api/top-langs" alt="Most Used Languages"/>
+    </picture>
+  </a>
 </p>

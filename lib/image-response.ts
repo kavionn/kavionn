@@ -1,5 +1,11 @@
 export const PROFILE_LOGIN = 'kavionn';
 
+export type CardTheme = 'light' | 'dark';
+
+export function parseCardTheme(request: Request): CardTheme {
+  return new URL(request.url).searchParams.get('theme') === 'light' ? 'light' : 'dark';
+}
+
 export function imageResponse(render: (token: string, request: Request) => Promise<string>) {
   return {
     async fetch(request: Request) {
