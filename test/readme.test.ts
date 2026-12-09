@@ -69,7 +69,7 @@ test('the profile stacks the name banner tightly above the typing tagline withou
 });
 
 test('the about block uses single-line strings without concatenation and allows emojis', () => {
-    const aboutBlock = readme.match(/## About Me\s+```js\r?\n([\s\S]*?)```/);
+    const aboutBlock = readme.match(/## About Me\s+```javascript\r?\n([\s\S]*?)```/);
     assert.ok(aboutBlock, 'README should include a JavaScript About Me block');
 
     const code = aboutBlock[1];

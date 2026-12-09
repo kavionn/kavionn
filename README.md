@@ -14,7 +14,7 @@
 
 ## About Me
 
-```js
+```javascript
 const pratama = {
   name: "Nugraha Pratama",
   alias: "Pratama",
