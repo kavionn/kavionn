@@ -4,12 +4,11 @@ import { test } from 'node:test';
 
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 
-test('the profile shows a streak card for Kavionn in place of the contribution graph', () => {
-    const streakCard = readme.match(/<img\b[^>]*\bsrc="(https:\/\/streak-stats\.demolab\.com\/[^"\s]+)"/);
-    assert.ok(streakCard, 'README should embed a streak card');
-
-    const source = new URL(streakCard[1].replaceAll('&amp;', '&'));
-    assert.equal(source.searchParams.get('user'), 'kavionn');
+test('the profile shows the self-hosted streak card in place of the contribution graph', () => {
+    const streakTag = readme.match(/<img\b[^>]*\bsrc="(https:\/\/kavionn-profile\.vercel\.app\/api\/streak)"[^>]*>/);
+    assert.ok(streakTag, 'README should embed the self-hosted /api/streak card');
+    assert.doesNotMatch(streakTag[0], /\bheight="/, 'Responsive streak SVG should omit fixed height attribute');
+    assert.doesNotMatch(readme, /streak-stats\.demolab\.com/);
     assert.doesNotMatch(readme, /\/api\/contributions\b/);
 });
 

@@ -3,7 +3,9 @@ import { afterEach, beforeEach, test } from 'node:test';
 import nock from 'nock';
 import contributions from '../api/contributions.js';
 import stats from '../api/stats.js';
+import streak from '../api/streak.js';
 import topLangs from '../api/top-langs.js';
+import { calculateStreakStats } from '../lib/streak.js';
 
 const testToken = 'mock-profile-token';
 const originalToken = process.env.STATS_TOKEN;
@@ -125,13 +127,108 @@ test('compact contributions keep every day and show spaced date labels on a phon
   remote.done();
 });
 
-test('without a configured PAT, all three endpoints return an uncached 503', async () => {
+test('streak renders total, current, and longest streaks from multi-year GitHub calendars', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-09T03:00:00Z') });
+  const yearsRemote = nock(github, { reqheaders: { authorization: `Bearer ${testToken}` } })
+    .post('/graphql', ({ query, variables }) =>
+      query.includes('contributionYears') && variables.login === 'kavionn')
+    .reply(200, {
+      data: {
+        user: {
+          createdAt: '2024-02-28T00:00:00Z',
+          contributionsCollection: { contributionYears: [2026, 2024] },
+        },
+      },
+    });
+
+  const calendarsRemote = nock(github, { reqheaders: { authorization: `Bearer ${testToken}` } })
+    .post('/graphql', ({ query, variables }) =>
+      query.includes('y2024:') && query.includes('y2026:') && variables.login === 'kavionn')
+    .reply(200, {
+      data: {
+        user: {
+          y2024: {
+            contributionCalendar: {
+              weeks: [{
+                contributionDays: [
+                  { date: '2024-02-28', contributionCount: 2 },
+                  { date: '2024-02-29', contributionCount: 1 },
+                  { date: '2024-03-01', contributionCount: 4 },
+                  { date: '2024-12-31', contributionCount: 1 },
+                ],
+              }],
+            },
+          },
+          y2026: {
+            contributionCalendar: {
+              weeks: [{
+                contributionDays: [
+                  { date: '2026-01-01', contributionCount: 1 },
+                  { date: '2026-12-07', contributionCount: 3 },
+                  { date: '2026-12-08', contributionCount: 2 },
+                  { date: '2026-12-09', contributionCount: 0 },
+                  { date: '2026-12-10', contributionCount: 0 },
+                ],
+              }],
+            },
+          },
+        },
+      },
+    });
+
+  const image = await streak.fetch(new Request(`${origin}/api/streak?username=other`));
+  const svg = await assertSvg(image, 'Total Contributions');
+  assert.match(svg, />14<\/text>/);
+  assert.match(svg, />Feb 28, 2024 - Present<\/text>/);
+  assert.match(svg, />2<\/text>/);
+  assert.match(svg, />Dec 7 - Dec 8<\/text>/);
+  assert.match(svg, />3<\/text>/);
+  assert.match(svg, />Feb 28, 2024 - Mar 1, 2024<\/text>/);
+  yearsRemote.done();
+  calendarsRemote.done();
+});
+
+test('calculateStreakStats handles missing years, active today, broken streaks, and empty history', () => {
+  const activeToday = calculateStreakStats([
+    { date: '2025-12-31', contributionCount: 1 },
+    { date: '2026-01-01', contributionCount: 2 },
+    { date: '2026-01-01', contributionCount: 2 },
+  ], '2026-01-01');
+  assert.equal(activeToday.totalContributions, 3);
+  assert.deepEqual(activeToday.currentStreak, { length: 2, start: '2025-12-31', end: '2026-01-01' });
+  assert.deepEqual(activeToday.longestStreak, { length: 2, start: '2025-12-31', end: '2026-01-01' });
+
+  const broken = calculateStreakStats([
+    { date: '2024-12-31', contributionCount: 1 },
+    { date: '2026-01-01', contributionCount: 1 },
+    { date: '2026-01-03', contributionCount: 0 },
+  ], '2026-01-03');
+  assert.deepEqual(broken.currentStreak, { length: 0, start: null, end: null });
+  assert.deepEqual(broken.longestStreak, { length: 1, start: '2026-01-01', end: '2026-01-01' });
+
+  const empty = calculateStreakStats([], '2026-12-09', '2022-07-02');
+  assert.equal(empty.totalContributions, 0);
+  assert.equal(empty.firstContribution, '2022-07-02');
+  assert.equal(empty.currentStreak.length, 0);
+  assert.equal(empty.longestStreak.length, 0);
+});
+
+test('without a configured PAT, all four endpoints return an uncached 503', async () => {
   delete process.env.STATS_TOKEN;
-  for (const endpoint of [stats, topLangs, contributions]) {
+  for (const endpoint of [stats, topLangs, contributions, streak]) {
     const response = await endpoint.fetch(new Request(origin));
     assert.equal(response.status, 503);
     assert.equal(response.headers.get('cache-control'), 'no-store');
   }
+});
+
+test('streak returns an uncached 502 without leaking details when GitHub returns GraphQL errors', async () => {
+  const remote = nock(github).post('/graphql').reply(200, { errors: [{ message: testToken }] });
+  const response = await streak.fetch(new Request(`${origin}/api/streak`));
+  assert.equal(response.status, 502);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.ok(!(await response.text()).includes(testToken));
+  remote.done();
 });
 
 test('an upstream GraphQL error never leaks error details or gets cached as an image', async () => {

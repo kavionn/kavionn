@@ -44,7 +44,7 @@ const pratama = {
 ## GitHub Stats
 
 <p align="center">
-  <img width="495" height="195" src="https://streak-stats.demolab.com/?user=kavionn&amp;theme=github-dark-blue&amp;background=0D1117&amp;border=30363D&amp;stroke=30363D&amp;ring=A78BFA&amp;fire=F472B6&amp;currStreakLabel=A78BFA&amp;currStreakNum=F0F6FC&amp;sideNums=F0F6FC&amp;sideLabels=C9D1D9&amp;dates=8B949E&amp;disable_animations=true" alt="Total contributions, current streak, and longest streak on GitHub"/>
+  <a href="https://github.com/kavionn"><img src="https://kavionn-profile.vercel.app/api/streak" alt="Total contributions, current streak, and longest streak on GitHub"/></a>
 </p>
 
 <p align="center">
